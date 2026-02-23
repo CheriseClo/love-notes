@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Notes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 15px 50px rgba(255, 182, 193, 0.3);
+            text-align: center;
+            border: 3px solid #ffc4d6;
+        }
+        
+        .header {
+            font-size: 28px;
+            color: #d87093;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+        
+        .subheader {
+            font-size: 14px;
+            color: #f4a6c0;
+            margin-bottom: 35px;
+            font-style: italic;
+        }
+        
+        .note-display {
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe8f3 100%);
+            border-radius: 15px;
+            padding: 40px 35px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            border: 2px solid #ffd4e8;
+        }
+        
+        .note {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #8b4566;
+            transition: opacity 0.3s ease;
+        }
+        
+        .note.fade {
+            opacity: 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #ffb6d9 0%, #ff8fb3 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 20px rgba(255, 143, 179, 0.4);
+            font-family: 'Georgia', serif;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 143, 179, 0.5);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .heart {
+            color: #ff8fb3;
+            font-size: 24px;
+            margin: 0 5px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="heart">♡</span>
+            Love Notes
+            <span class="heart">♡</span>
+        </div>
+        <div class="subheader">A little love for you</div>
+        
+        <div class="note-display">
+            <div class="note" id="note">Click below for a love note</div>
+        </div>
+        
+        <button id="noteButton">Next Love Note ♡</button>
+    </div>
+
+    <script>
+        const loveNotes = [
+            "Be the reason behind someone's smile today.",
+            "It's okay to begin again. Starting over does not mean you failed. It means you're brave enough to choose growth.",
+            "Don't believe everything your mind tells you.",
+            "Seriously - just reach out to a friend or stranger every day - a kind note, a hug, a smile shared.",
+            "You are unbelievably wonderful, awesome, beautiful. You add a wonderful presence to all that know you. Please believe in yourself as so many others do. You are amazing and loved!",
+            "I Believe in You! ❤️",
+            "You don't need to be perfect to make progress. Small steps count, especially on the days when they're hard to take.",
+            "I recently had to remind myself of how amazing I am. I am strong and confident. I am reliable and trustworthy. I show up for myself and others with grace and kindness. I have a voice and my words have value. I recently had to remind myself of this truth. Today, I am reminding you! Today, I am reminding you! You are uniquely you, you are valued, you are loved, and you are more than enough.",
+            "It's not too late...Don't give up on that thing that feels impossible. So many things are possible just as long as you don't know they're impossible.",
+            "Allow yourself the freedom to fail. Every day is a fresh new start. You never know who you are inspiring.",
+            "Whatever you're going through, always remember that you're not alone and you're stronger than you think. You got this! 💗",
+            "Let the day have a good you!!!",
+            "You are an inspiration.",
+            "You are braver than you know. You took the first step to accomplishing you goal. Keep up the good work and remember give grace to yourself.",
+            "Whatever you're facing, you don't have to have it all figured out today. Just keep moving in the direction that feels right for you.",
+            "The start may be rocky at first but the finish line will be epic. Enjoy the journey and honor the small moments that's taken along the journey. Greatness resides in you.",
+            "You are great! You are doing an amazing job with your family, and you are the best mum for your kids! Keep up the great work!",
+            "You deserve gentleness, patience, and room to breathe. Give yourself a little of that today.",
+            "You can get up again. You can have a blank slate. *warm hugs*",
+            "You are loved. You are wanted. And you are needed.",
+            "You've made it through every hard moment so far. That says something about your strength, even if you don't always feel it.",
+            "If today feels heavy, remember this: you are allowed to move slowly. You are allowed to begin again. Nothing about you needs to be fixed to be worthy of love or belonging. Someone out there is breathing easier because you exist in the world.",
+            "Be yourself & don't let anyone tell you otherwise. Always admit when you are wrong. Be all you can be.",
+            "I hope that on this Valentine's Day, you show yourself the love you deserve and don't wait for someone else to give it to you! Valentine's Day is not just for couples. Love should be shared with everyone, everyday. Let's celebrate love in its many beautiful ways!",
+            "I wish for you ~~~ Comfort on difficult days, Smiles when sadness intrudes, Rainbows to follow the clouds, Laughter to kiss your lips, Sunsets to warm your heart, Gentle hugs when spirits sag, Friendships to brighten your being, Beauty for your eyes to see, Confidence for when you doubt, Faith so that you can believe, Courage to know yourself, Patience to accept the truth, And love to complete your life.",
+            "Always remember that you are braver than you believe, stronger than you seem, smarter than you think and loved more than you know.",
+            "Better days have a way of showing up quietly. Keep going, you're closer to them than you think."
+        ];
+
+        let currentNote = -1;
+
+        function getNewNote() {
+            const noteElement = document.getElementById('note');
+            
+            noteElement.classList.add('fade');
+            
+            setTimeout(function() {
+                let newNote;
+                do {
+                    newNote = Math.floor(Math.random() * loveNotes.length);
+                } while (newNote === currentNote && loveNotes.length > 1);
+                
+                currentNote = newNote;
+                noteElement.textContent = loveNotes[currentNote];
+                noteElement.classList.remove('fade');
+            }, 150);
+        }
+
+        document.getElementById('noteButton').addEventListener('click', getNewNote);
+    </script>
+</body>
+</html>
